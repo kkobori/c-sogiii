@@ -6708,7 +6708,7 @@ return
 
                 }
                 
-                ;はしご下枠
+                ;はしご下と枠
                 if a=2 and takag>1 and takag<4 and putonoff=1 {
                 
                     for teco,0,2
@@ -6744,17 +6744,7 @@ return
                     y=r+okuset-200-habap,r+okuset-300+habap,r+okuset-300+habap,r+okuset-200-habap
                     d3square x, y, z
                     
-                    ;next
-                    
-                    x=-r+lrpset,r+lrpset,r+lrpset,-r+lrpset
-                    y=0+okuset,0+okuset,0+okuset,0+okuset
-                    z=-r/4+takaset,-r/4+takaset,-r*2+takaset,-r*2+takaset
-
-                    if teco=0 {
-                    d3texture x, y, z, 1, 384, 1024, 128, 128, 1
-                    }
-                    
-                    ;for teco,0,2
+                 
                 
                     color 0,0,0
                     habap=0
@@ -6773,8 +6763,59 @@ return
                     d3square x, y, z
                     
                     next
+                    
+                    ;ハシゴ本体
+                    
+                    z=-r/4+takaset,-r/4+takaset,-r*2+takaset,-r*2+takaset
+                    
+                    ;北向き
+                    if ins=-1 and iwe=0 {
+                        x=-r+lrpset,r+lrpset,r+lrpset,-r+lrpset
+                        y=0+okuset+200,0+okuset+200,0+okuset+200,0+okuset+200
+                    }
+                    ;南向き
+                    if ins=1 and iwe=0 {
+                        x=-r+lrpset,r+lrpset,r+lrpset,-r+lrpset
+                        y=0+okuset-200,0+okuset-200,0+okuset-200,0+okuset-200
+                    }
+                    ;東向き
+                    if ins=0 and iwe=1 {
+                        x=0+lrpset-200,0+lrpset-200,0+lrpset-200,0+lrpset-200
+                        y=0+okuset+200,0+okuset-200,0+okuset-200,0+okuset+200
+                    }
+                    ;西向き
+                    if ins=0 and iwe=-1 {
+                        x=0+lrpset+200,0+lrpset+200,0+lrpset+200,0+lrpset+200
+                        y=0+okuset+200,0+okuset-200,0+okuset-200,0+okuset+200
+                    }
+                    
+                    d3texture x, y, z, 1, 384, 1024, 128, 128, 1
+                    
+                    ;手前側再描画
+                    
+                    for teco,0,2
+                
+                    color 0,0,0
+                    habap=0
+                    if teco=1 {
+                        color 255,255,255
+                        habap=30
+                    }
+                    
+                    z=-r+takaset,-r+takaset,-r+takaset,-r+takaset
+                    x=-r+lrpset+267,-r+lrpset+267,r+lrpset-266,r+lrpset-266
+                    y=-r+okuset+habap,-r+okuset+100-habap,-r+okuset+100-habap,-r+okuset+habap
+                    d3square x, y, z
+                    
+                    y=-r+okuset+200+habap,-r+okuset+300-habap,-r+okuset+300-habap,-r+okuset+200+habap
+                    d3square x, y, z
+                    
+                    next
                 
                 }
+                
+                
+                
             
                 ;鉄骨　下
                 if (a>13 and a<25) and takag>1 and takag<4 and putonoff=1 {
@@ -7054,6 +7095,116 @@ return
                     next
                     
                 }
+                
+                ;はしご上と枠
+                ;if a=2 and takag>1 and takag<4 and putonoff=1 {
+                if a=2 and takag<3 and takag>0 and putonoff=1 {
+                
+                    for teco,0,2
+                
+                    color 0,0,0
+                    habap=0
+                    if teco=1 {
+                        color 255,255,255
+                        habap=30
+                    }
+                    
+                    z=r+takaset,r+takaset,r+takaset,r+takaset
+                    
+                    ;両サイド
+                    x=-r+lrpset+habap,-r+lrpset+habap,-r+lrpset+100-habap,-r+lrpset+100-habap
+                    y=r+okuset-habap,-r+okuset+habap,-r+okuset+habap,r+okuset-habap
+                    d3square x, y, z
+                
+                    x=-r+lrpset+200+habap,-r+lrpset+200+habap,-r+lrpset+300-habap,-r+lrpset+300-habap
+                    d3square x, y, z
+                    
+                    x=r+lrpset-habap,r+lrpset-habap,r+lrpset-100+habap,r+lrpset-100+habap
+                    d3square x, y, z
+                
+                    x=r+lrpset-200-habap,r+lrpset-200-habap,r+lrpset-300+habap,r+lrpset-300+habap
+                    d3square x, y, z
+                    
+                    ;奥側
+                    x=-r+lrpset+habap,-r+lrpset+habap,r+lrpset-habap,r+lrpset-habap
+                    y=r+okuset-habap,r+okuset-100+habap,r+okuset-100+habap,r+okuset-habap
+                    d3square x, y, z
+                    
+                    y=r+okuset-200-habap,r+okuset-300+habap,r+okuset-300+habap,r+okuset-200-habap
+                    d3square x, y, z
+                    
+                 
+                
+                    color 0,0,0
+                    habap=0
+                    if teco=1 {
+                        color 255,255,255
+                        habap=30
+                    }
+                    
+                    ;手前側
+                    z=r+takaset,r+takaset,r+takaset,r+takaset
+                    x=-r+lrpset+habap,-r+lrpset+habap,r+lrpset-habap,r+lrpset-habap
+                    y=-r+okuset+habap,-r+okuset+100-habap,-r+okuset+100-habap,-r+okuset+habap
+                    d3square x, y, z
+                    
+                    y=-r+okuset+200+habap,-r+okuset+300-habap,-r+okuset+300-habap,-r+okuset+200+habap
+                    d3square x, y, z
+                    
+                    next
+                    
+                    ;ハシゴ本体
+                    
+                    z=r/4+takaset,r/4+takaset,r*2+takaset,r*2+takaset
+                    
+                    ;北向き
+                    if ins=-1 and iwe=0 {
+                        x=-r+lrpset,r+lrpset,r+lrpset,-r+lrpset
+                        y=0+okuset+200,0+okuset+200,0+okuset+200,0+okuset+200
+                    }
+                    ;南向き
+                    if ins=1 and iwe=0 {
+                        x=-r+lrpset,r+lrpset,r+lrpset,-r+lrpset
+                        y=0+okuset-200,0+okuset-200,0+okuset-200,0+okuset-200
+                    }
+                    ;東向き
+                    if ins=0 and iwe=1 {
+                        x=0+lrpset-200,0+lrpset-200,0+lrpset-200,0+lrpset-200
+                        y=0+okuset+200,0+okuset-200,0+okuset-200,0+okuset+200
+                    }
+                    ;西向き
+                    if ins=0 and iwe=-1 {
+                        x=0+lrpset+200,0+lrpset+200,0+lrpset+200,0+lrpset+200
+                        y=0+okuset+200,0+okuset-200,0+okuset-200,0+okuset+200
+                    }
+                    
+                    d3texture x, y, z, 1, 384, 1024, 128, 128, 1
+                    
+                    ;手前側再描画
+                    
+                    for teco,0,2
+                
+                    color 0,0,0
+                    habap=0
+                    if teco=1 {
+                        color 255,255,255
+                        habap=30
+                    }
+                    
+                    z=r+takaset,r+takaset,r+takaset,r+takaset
+                    x=-r+lrpset+267,-r+lrpset+267,r+lrpset-266,r+lrpset-266
+                    y=-r+okuset+habap,-r+okuset+100-habap,-r+okuset+100-habap,-r+okuset+habap
+                    d3square x, y, z
+                    
+                    y=-r+okuset+200+habap,-r+okuset+300-habap,-r+okuset+300-habap,-r+okuset+200+habap
+                    d3square x, y, z
+                    
+                    next
+                
+                }
+                    
+                
+                
 
                 }
                 a=putd(takag,lrpg,okug,3)\1000
@@ -7067,17 +7218,6 @@ return
         }
         
         
-                ;はしご下
-                if a=2 and takag>1 and takag<4 and putonoff=1 {
-
-
-                    x=-r+lrpset,r+lrpset,r+lrpset,-r+lrpset
-                    y=0+okuset,0+okuset,0+okuset,0+okuset
-                    z=-r/4+takaset,-r/4+takaset,-r*2+takaset,-r*2+takaset
-
-                  ;  d3texture x, y, z, 1, 384, 1024, 128, 128, 1
-
-                }
 
                 ;宝
                 if a=3 and takag>0 and takag<4 and putonoff=1 {
@@ -7153,7 +7293,7 @@ return
                     y=0+okuset,0+okuset,0+okuset,0+okuset
                     z=r*2+takaset,r*2+takaset,r/4+takaset,r/4+takaset
 
-                    d3texture x, y, z, 1, 384, 1024, 128, 128, 1
+                    ;d3texture x, y, z, 1, 384, 1024, 128, 128, 1
 
                 }
         
