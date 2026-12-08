@@ -1096,12 +1096,13 @@ repeat
     if mode!nextmode {
     
         if nextmode=1000 {
-            if mmplayno!0:mmstop:mmplay 0
+            if mmplayno!0:mmstop:mmplay 0:mmplayno=0
         }
         if nextmode=4000 {
             mmstop
             mmload "::mmlt::gdata/bgm/btl.txt", 1, 1
             mmplay 1
+            mmplayno=1
         }        
         
         gosub *dtspecialset
@@ -1939,7 +1940,7 @@ evepstr(4)="向く\n向かない"
         }
         
         ;menuボタン
-        if mode=1000 {
+        if mode=1000 or (mode>1999 and mode<3000 and bbget(evepropaty(eveno,2),12,1)=1) {
             ;menubtnx=50
             ;menubtny=460
             menubtnx=200
