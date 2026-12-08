@@ -1096,8 +1096,7 @@ repeat
     if mode!nextmode {
     
         if nextmode=1000 {
-            mmstop
-            mmplay 0
+            if mmplayno!0:mmstop:mmplay 0
         }
         if nextmode=4000 {
             mmstop
@@ -2119,6 +2118,7 @@ hokouudlr=0;移動時にどれをおしたか　バトル開始カウンター�
 siefectcnt=-1
 exitreturn=0    ;店などを出たときに一歩後退するフラグ
 skypx=8000
+mmplayno=-1
             
 ;ADMOB初回表示
 admobiscnt=0
@@ -7238,6 +7238,9 @@ return
     
     abbtnoff=5
     if mode=1000:abbtnoff=3
+    if mode>1999 and mode<3000 and bbget(evepropaty(eveno,2),12,1)=1 {
+        abbtnoff=3
+    }
     if mode=1001 {
         btnoff(1)=1
         btnoff(3)=1
